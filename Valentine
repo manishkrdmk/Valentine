@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive;
+        background: #ffe6f0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+        z-index: 10;
+    }
+
+    h1 {
+        color: #ff4d88;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        color: #ff6699;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 15px;
+    }
+
+    #yes {
+        background: #ff4d88;
+        color: white;
+    }
+
+    #no {
+        background: #ccc;
+        color: black;
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        color: #ffb6c1;
+        font-size: 24px;
+        animation: float 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 1;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Anushka 💖</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 😶</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const texts = [
+        "Are you sure? 😏",
+        "Think again 😜",
+        "No is not allowed 😆",
+        "Try harder 😝",
+        "You can't escape 😈"
+    ];
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+    }
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div style="text-align:center;">
+                <h1 style="color:#ff4d88;">Yayyy! 💕</h1>
+                <h2>You made my day 😍</h2>
+                <h1>💖💖💖</h1>
+            </div>
+        `;
+    }
+
+    // Hearts generator
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
